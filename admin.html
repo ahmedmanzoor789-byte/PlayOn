@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Sparky</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">Spark<span class="spark">y</span> <span style="font-size:.8rem; color:var(--ink-soft); font-weight:600;">Admin</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Storefront</a></li>
+        <li><a href="shop.html">Shop</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="cart-link" aria-label="Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page container">
+    <h1 class="page-title">Dashboard</h1>
+    <div class="breadcrumb">Manage your store — products, orders &amp; stats. Data is stored in your browser.</div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="products">Products</button>
+      <button class="admin-tab" data-tab="orders">Orders</button>
+    </div>
+
+    <!-- Products panel -->
+    <section class="admin-panel active" data-panel="products">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <h3>Products</h3>
+        <div style="display:flex; gap:.5rem;">
+          <button class="btn btn-ghost btn-sm" id="reset-products">Reset demo data</button>
+          <button class="btn btn-primary btn-sm" id="add-product">+ Add product</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="table" id="products-table">
+          <thead>
+            <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Orders panel -->
+    <section class="admin-panel" data-panel="orders">
+      <h3 style="margin-bottom:1.5rem;">Orders</h3>
+      <div style="overflow-x:auto;">
+        <table class="table" id="orders-table">
+          <thead>
+            <tr><th>Order</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="orders-empty" style="display:none;">
+        <h3>No orders yet</h3>
+        <p>Place an order from the storefront to see it here.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product editor modal -->
+  <div id="modal-backdrop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.4); z-index:200; align-items:center; justify-content:center; padding:1rem;">
+    <div style="background:#fff; border-radius:var(--radius); width:min(560px,100%); max-height:90vh; overflow:auto; padding:1.75rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+        <h3 id="modal-title">Add product</h3>
+        <button class="btn btn-ghost btn-sm" id="modal-close">✕</button>
+      </div>
+      <form id="product-form">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="field full"><label>Name</label><input name="name" required></div>
+          <div class="field"><label>Category</label>
+            <select name="category" required>
+              <option>Tops</option><option>Bottoms</option><option>Outerwear</option><option>Footwear</option>
+            </select>
+          </div>
+          <div class="field"><label>Price ($)</label><input name="price" type="number" step="0.01" min="0" required></div>
+          <div class="field"><label>Stock</label><input name="stock" type="number" min="0" value="20" required></div>
+          <div class="field">
+            <label style="display:flex; align-items:center; gap:.5rem; margin-top:1.75rem;">
+              <input name="featured" type="checkbox"> Featured
+            </label>
+          </div>
+          <div class="field full"><label>Image URL</label><input name="image" placeholder="https://…" required></div>
+          <div class="field full"><label>Colours (comma-separated)</label><input name="colors" placeholder="Black, White, Navy" required></div>
+          <div class="field full"><label>Sizes (comma-separated)</label><input name="sizes" placeholder="S, M, L, XL" required></div>
+          <div class="field full"><label>Description</label><textarea name="description" rows="3" required></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:1.25rem;">Save product</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,86 +1,139 @@
-/* ============================================================
-   Sparky Store - Shared site logic
-   ============================================================ */
+/* Play On - Shared utilities */
+(function () {
+  'use strict';
 
-const Store = {
-  money(n) { return '$' + Number(n).toFixed(2); },
+  window.PlayOnUI = {
+    toast(message, type) {
+      type = type || 'success';
+      let container = document.querySelector('.toast-container');
+      if (!container) {
+        container = document.createElement('div');
+        container.className = 'toast-container';
+        document.body.appendChild(container);
+      }
+      const el = document.createElement('div');
+      el.className = 'toast ' + type;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(function () { el.remove(); }, 3600);
+    },
 
-  cartCount() {
-    return DB.getCart().reduce((sum, i) => sum + i.qty, 0);
-  },
+    openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    },
 
-  updateCartBadge() {
-    const el = document.querySelector('.cart-count');
-    if (!el) return;
-    const count = this.cartCount();
-    el.textContent = count;
-    el.style.display = count > 0 ? 'flex' : 'none';
-  },
+    closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    },
 
-  addToCart(productId, color, size, qty = 1) {
-    const product = DB.getProduct(productId);
-    if (!product) return;
-    const cart = DB.getCart();
-    const key = `${productId}|${color}|${size}`;
-    const existing = cart.find(i => i.key === key);
-    if (existing) {
-      existing.qty += qty;
-    } else {
-      cart.push({
-        key, productId, name: product.name, price: product.price,
-        image: product.image, color, size, qty
+    initTabs(selector) {
+      const wrap = document.querySelector(selector || '.tabs');
+      if (!wrap) return;
+      const btns = wrap.querySelectorAll('.tab-btn');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-pane').forEach(function (p) {
+            p.classList.toggle('active', p.id === target);
+          });
+        });
       });
-    }
-    DB.saveCart(cart);
-    this.updateCartBadge();
-    this.toast('Added to cart');
-  },
+    },
 
-  removeFromCart(key) {
-    DB.saveCart(DB.getCart().filter(i => i.key !== key));
-    this.updateCartBadge();
-  },
+    initials(name) {
+      return (name || '').split(' ').map(function (w) { return w[0] || ''; }).slice(0, 2).join('').toUpperCase();
+    },
 
-  setQty(key, qty) {
-    const cart = DB.getCart();
-    const item = cart.find(i => i.key === key);
-    if (item) { item.qty = Math.max(1, qty); DB.saveCart(cart); }
-    this.updateCartBadge();
-  },
+    formatDate(str) {
+      if (!str) return '';
+      const d = new Date(str);
+      return d.toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
+    },
 
-  cartSubtotal() {
-    return DB.getCart().reduce((sum, i) => sum + i.price * i.qty, 0);
-  },
+    avatarColor(id) {
+      const colors = ['', 'avatar-2', 'avatar-3', 'avatar-4', 'avatar-5', 'avatar-6', 'avatar-7', 'avatar-8'];
+      const num = parseInt((id || '').replace(/\D/g, '') || '0', 10);
+      return colors[num % colors.length] || '';
+    },
 
-  toast(msg) {
-    let el = document.querySelector('.toast');
-    if (!el) {
-      el = document.createElement('div');
-      el.className = 'toast';
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(this._toastTimer);
-    this._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-  }
-};
+    sportAbbr(sport) {
+      const map = { Football: 'FTBL', Futsal: 'FTSL', Padel: 'PDEL', Cricket: 'CRIC', Basketball: 'BSKT' };
+      return map[sport] || sport.slice(0, 4).toUpperCase();
+    },
 
-// ---- Nav: mobile toggle + active link + badge ----
-document.addEventListener('DOMContentLoaded', () => {
-  Store.updateCartBadge();
+    skillClass(level) {
+      const map = { beginner: 'skill-beginner', intermediate: 'skill-intermediate', advanced: 'skill-advanced', pro: 'skill-pro' };
+      return map[level] || 'skill-beginner';
+    },
 
-  const toggle = document.querySelector('.nav-toggle');
-  const links = document.querySelector('.nav-links');
-  if (toggle && links) {
-    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    statusClass(status) {
+      const map = { upcoming: 'badge-blue', ongoing: 'badge-green', completed: 'badge-gray', open: 'badge-green' };
+      return map[status] || 'badge-gray';
+    },
+  };
+
+  function setNavActive() {
+    const page = window.location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === page);
+    });
   }
 
-  const path = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    const href = a.getAttribute('href');
-    if (href === path || (path === 'index.html' && href === 'index.html')) {
-      a.classList.add('active');
-    }
+  function initHamburger() {
+    const btn = document.querySelector('.hamburger');
+    const links = document.querySelector('.nav-links');
+    if (!btn || !links) return;
+    btn.addEventListener('click', function () {
+      links.classList.toggle('mobile-open');
+    });
+    document.addEventListener('click', function (e) {
+      if (!btn.contains(e.target) && !links.contains(e.target)) {
+        links.classList.remove('mobile-open');
+      }
+    });
+  }
+
+  function updateNotifBadge() {
+    const dot = document.querySelector('.notif-dot');
+    if (!dot) return;
+    const count = PlayOnDB.getUnreadCount();
+    dot.textContent = count;
+    dot.style.display = count > 0 ? 'flex' : 'none';
+  }
+
+  function initModals() {
+    document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) overlay.classList.remove('open');
+      });
+    });
+    document.querySelectorAll('.modal-close').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btn.closest('.modal-overlay').classList.remove('open');
+      });
+    });
+  }
+
+  function initNotifBtn() {
+    const btn = document.querySelector('.notif-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      PlayOnDB.markAllRead();
+      updateNotifBadge();
+      PlayOnUI.toast('All notifications marked as read', 'info');
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    setNavActive();
+    initHamburger();
+    updateNotifBadge();
+    initModals();
+    initNotifBtn();
+    PlayOnUI.initTabs();
   });
-});
+})();

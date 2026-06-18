@@ -1,138 +1,540 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sparky — Modern Clothing Store</title>
-  <meta name="description" content="Sparky — curated modern clothing. Tops, bottoms, outerwear and footwear for everyday style." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CG — Consultant Group | Architecture & Interior Design Pakistan</title>
+  <meta name="description" content="Consultant Group (CG) — Premier architecture, interior design & real estate consultancy. Mood boards, 3D renders, AutoCAD & SketchUp. Serving Karachi, Gwadar and all Pakistan.">
+  <link rel="stylesheet" href="css/cg-style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a href="index.html" class="brand">Spark<span class="spark">y</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="shop.html">Shop</a></li>
-        <li><a href="shop.html?category=Tops">Tops</a></li>
-        <li><a href="shop.html?category=Outerwear">Outerwear</a></li>
-        <li><a href="admin.html">Admin</a></li>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <span class="logo-cg">CG</span>
+        <span class="logo-text">Consultant Group</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="nav-actions">
-        <a href="cart.html" class="cart-link" aria-label="Cart">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          <span class="cart-count">0</span>
+      <a href="https://wa.me/923000000000" class="nav-wa" target="_blank">
+        <i class="fab fa-whatsapp"></i><span>WhatsApp</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="hero-section">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Architecture &nbsp;·&nbsp; Interior Design &nbsp;·&nbsp; Real Estate</div>
+      <h1 class="hero-title">
+        <span class="ht-1">We Craft</span>
+        <span class="ht-2"><em>Extraordinary</em></span>
+        <span class="ht-3">Spaces</span>
+      </h1>
+      <p class="hero-sub">From concept to reality — delivering world-class interiors<br class="desktop-br"> and architecture across Pakistan</p>
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn btn-gold">Explore Our Work</a>
+        <a href="https://wa.me/923000000000" class="btn btn-ghost-wa" target="_blank">
+          <i class="fab fa-whatsapp"></i> Chat on WhatsApp
         </a>
-        <button class="nav-toggle" aria-label="Menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
       </div>
     </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <h1>Style that sparks.</h1>
-      <p>Curated everyday essentials — crafted from quality fabrics, designed to last, priced to love.</p>
-      <a href="shop.html" class="btn btn-primary">Shop the collection</a>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
     </div>
   </section>
 
-  <!-- Categories -->
-  <section class="section container">
-    <div class="section-head">
-      <h2>Shop by category</h2>
-      <p>Find your fit across the wardrobe.</p>
-    </div>
-    <div class="cats">
-      <a class="cat-card" href="shop.html?category=Tops">
-        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80" alt="Tops" />
-        <span>Tops</span>
-      </a>
-      <a class="cat-card" href="shop.html?category=Bottoms">
-        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=80" alt="Bottoms" />
-        <span>Bottoms</span>
-      </a>
-      <a class="cat-card" href="shop.html?category=Outerwear">
-        <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=600&q=80" alt="Outerwear" />
-        <span>Outerwear</span>
-      </a>
-      <a class="cat-card" href="shop.html?category=Footwear">
-        <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&q=80" alt="Footwear" />
-        <span>Footwear</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- Featured -->
-  <section class="section container" style="padding-top:0;">
-    <div class="section-head">
-      <h2>Featured pieces</h2>
-      <p>Hand-picked favourites from the new season.</p>
-    </div>
-    <div class="product-grid" id="featured-grid"></div>
-    <div style="text-align:center; margin-top:2.5rem;">
-      <a href="shop.html" class="btn btn-outline">View all products</a>
+  <!-- STATS -->
+  <section class="stats-section">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="50">0</span>+</div>
+        <div class="stat-lbl">Projects Delivered</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="2">0</span></div>
+        <div class="stat-lbl">Major Cities</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="100">0</span>+</div>
+        <div class="stat-lbl">Happy Clients</div>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span class="counter" data-target="5">0</span>+</div>
+        <div class="stat-lbl">Years of Excellence</div>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="brand">Spark<span class="spark">y</span></a>
-          <p style="color:var(--ink-soft); margin-top:.75rem; max-width:280px;">Modern essentials for every day. Quality fabrics, honest prices.</p>
-        </div>
-        <div>
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="shop.html?category=Tops">Tops</a></li>
-            <li><a href="shop.html?category=Bottoms">Bottoms</a></li>
-            <li><a href="shop.html?category=Outerwear">Outerwear</a></li>
-            <li><a href="shop.html?category=Footwear">Footwear</a></li>
+  <!-- ABOUT -->
+  <section id="about" class="about-section">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-text anim-left">
+          <div class="stag">Who We Are</div>
+          <h2 class="sec-title">Redefining Spaces<br>Across Pakistan</h2>
+          <p>Consultant Group (CG) is a premier architecture and interior design firm headquartered in Karachi. We transform spaces into experiences — blending functionality with beauty to create environments that inspire, impress, and endure.</p>
+          <p>From grand commercial interiors to curated residential retreats, our team delivers tailored solutions that reflect your unique vision and bring it to life with precision and artistry.</p>
+          <ul class="about-list">
+            <li><i class="fas fa-check"></i>Commercial & Residential Expertise</li>
+            <li><i class="fas fa-check"></i>Mood Boards & Design Concepts</li>
+            <li><i class="fas fa-check"></i>AutoCAD & SketchUp Modelling</li>
+            <li><i class="fas fa-check"></i>Photo-Realistic 3D Renders</li>
+            <li><i class="fas fa-check"></i>Karachi, Gwadar & All Pakistan</li>
           </ul>
+          <a href="#contact" class="btn btn-gold">Start a Project</a>
         </div>
-        <div>
-          <h4>Help</h4>
-          <ul>
-            <li><a href="#">Shipping</a></li>
-            <li><a href="#">Returns</a></li>
-            <li><a href="#">Size guide</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Contact</a></li>
-            <li><a href="admin.html">Admin</a></li>
-          </ul>
+        <div class="about-visual anim-right">
+          <div class="about-card" id="aboutCard">
+            <div class="ac-glow"></div>
+            <div class="ac-body">
+              <div class="ac-mono">CG</div>
+              <div class="ac-name">Consultant Group</div>
+              <div class="ac-rule"></div>
+              <div class="ac-pills">
+                <span>Interior Design</span>
+                <span>Architecture</span>
+                <span>Real Estate</span>
+              </div>
+              <p class="ac-quote">"Every space tells a story — we make yours extraordinary."</p>
+            </div>
+          </div>
+          <div class="ab-orb ab-orb1"></div>
+          <div class="ab-orb ab-orb2"></div>
         </div>
       </div>
-      <div class="footer-bottom">© 2026 Sparky. A demo storefront built with plain HTML, CSS &amp; JS.</div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services-section">
+    <div class="wrap">
+      <div class="sec-hdr anim-up">
+        <div class="stag">What We Offer</div>
+        <h2 class="sec-title">Our Services</h2>
+        <p class="sec-sub">Comprehensive design solutions — from vision to reality</p>
+      </div>
+      <div class="svc-grid">
+
+        <div class="svc-card anim-up" style="--d:0s">
+          <div class="svc-inner">
+            <div class="svc-front">
+              <div class="svc-ico"><i class="fas fa-couch"></i></div>
+              <h3>Interior Design</h3>
+              <p class="svc-type">Commercial & Residential</p>
+              <div class="svc-hint">Hover to learn more</div>
+            </div>
+            <div class="svc-back">
+              <div class="svc-ico-sm"><i class="fas fa-couch"></i></div>
+              <h3>Interior Design</h3>
+              <p>We create stunning interiors balancing aesthetics with function. From corporate offices to restaurants, luxury apartments to boutiques — every space tells your story.</p>
+              <a href="#contact" class="svc-link">Request Quote <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="svc-card anim-up" style="--d:0.1s">
+          <div class="svc-inner">
+            <div class="svc-front">
+              <div class="svc-ico"><i class="fas fa-building"></i></div>
+              <h3>Architecture</h3>
+              <p class="svc-type">Design & Planning</p>
+              <div class="svc-hint">Hover to learn more</div>
+            </div>
+            <div class="svc-back">
+              <div class="svc-ico-sm"><i class="fas fa-building"></i></div>
+              <h3>Architecture</h3>
+              <p>From concept sketches to full architectural plans — we design buildings that are visually striking, functionally excellent, and built to last.</p>
+              <a href="#contact" class="svc-link">Request Quote <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="svc-card anim-up" style="--d:0.2s">
+          <div class="svc-inner">
+            <div class="svc-front">
+              <div class="svc-ico"><i class="fas fa-home"></i></div>
+              <h3>Real Estate</h3>
+              <p class="svc-type">Consultation Services</p>
+              <div class="svc-hint">Hover to learn more</div>
+            </div>
+            <div class="svc-back">
+              <div class="svc-ico-sm"><i class="fas fa-home"></i></div>
+              <h3>Real Estate</h3>
+              <p>Expert consultation helping you make informed decisions on property investment and development — buying, selling, or developing in Pakistan's key markets.</p>
+              <a href="#contact" class="svc-link">Request Quote <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="svc-card anim-up" style="--d:0.3s">
+          <div class="svc-inner">
+            <div class="svc-front">
+              <div class="svc-ico"><i class="fas fa-palette"></i></div>
+              <h3>Mood Boards</h3>
+              <p class="svc-type">Visual Concept Design</p>
+              <div class="svc-hint">Hover to learn more</div>
+            </div>
+            <div class="svc-back">
+              <div class="svc-ico-sm"><i class="fas fa-palette"></i></div>
+              <h3>Mood Boards</h3>
+              <p>Before a line is drawn, we craft detailed mood boards capturing the essence, palette, textures, and feel of your future space so you visualize it perfectly.</p>
+              <a href="#contact" class="svc-link">Request Quote <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="svc-card anim-up" style="--d:0.4s">
+          <div class="svc-inner">
+            <div class="svc-front">
+              <div class="svc-ico"><i class="fas fa-cube"></i></div>
+              <h3>3D Renders</h3>
+              <p class="svc-type">Photo-Realistic Visuals</p>
+              <div class="svc-hint">Hover to learn more</div>
+            </div>
+            <div class="svc-back">
+              <div class="svc-ico-sm"><i class="fas fa-cube"></i></div>
+              <h3>3D Renders</h3>
+              <p>Hyper-realistic renders let you experience your space before it's built. Every material, light, and shadow perfected — so approvals are easy and surprises are none.</p>
+              <a href="#contact" class="svc-link">Request Quote <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="svc-card anim-up" style="--d:0.5s">
+          <div class="svc-inner">
+            <div class="svc-front">
+              <div class="svc-ico"><i class="fas fa-drafting-compass"></i></div>
+              <h3>CAD & SketchUp</h3>
+              <p class="svc-type">Technical Modelling</p>
+              <div class="svc-hint">Hover to learn more</div>
+            </div>
+            <div class="svc-back">
+              <div class="svc-ico-sm"><i class="fas fa-drafting-compass"></i></div>
+              <h3>CAD & SketchUp</h3>
+              <p>Precision AutoCAD drawings and detailed SketchUp models give your contractors the technical foundation needed for flawless, accurate construction.</p>
+              <a href="#contact" class="svc-link">Request Quote <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio" class="portfolio-section">
+    <div class="wrap">
+      <div class="sec-hdr anim-up">
+        <div class="stag">Our Work</div>
+        <h2 class="sec-title">Featured Projects</h2>
+        <p class="sec-sub">A glimpse of the spaces we've crafted</p>
+      </div>
+      <div class="pf-filters anim-up">
+        <button class="pf-btn active" data-filter="all">All</button>
+        <button class="pf-btn" data-filter="commercial">Commercial</button>
+        <button class="pf-btn" data-filter="residential">Residential</button>
+        <button class="pf-btn" data-filter="renders">3D Renders</button>
+      </div>
+      <div class="pf-grid" id="pfGrid">
+
+        <div class="pf-card" data-cat="commercial">
+          <div class="pf-img pf-bg1"></div>
+          <div class="pf-over">
+            <span class="pf-tag">Commercial</span>
+            <h3>Corporate Office</h3>
+            <p>Karachi, Pakistan</p>
+            <a href="#contact" class="pf-arrow"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="pf-card pf-tall" data-cat="renders">
+          <div class="pf-img pf-bg2"></div>
+          <div class="pf-over">
+            <span class="pf-tag">3D Render</span>
+            <h3>Luxury Villa</h3>
+            <p>Gwadar, Pakistan</p>
+            <a href="#contact" class="pf-arrow"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="pf-card" data-cat="commercial">
+          <div class="pf-img pf-bg3"></div>
+          <div class="pf-over">
+            <span class="pf-tag">Commercial</span>
+            <h3>Restaurant Interior</h3>
+            <p>Karachi, Pakistan</p>
+            <a href="#contact" class="pf-arrow"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="pf-card" data-cat="residential">
+          <div class="pf-img pf-bg4"></div>
+          <div class="pf-over">
+            <span class="pf-tag">Residential</span>
+            <h3>Penthouse Suite</h3>
+            <p>Karachi, Pakistan</p>
+            <a href="#contact" class="pf-arrow"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="pf-card" data-cat="renders">
+          <div class="pf-img pf-bg5"></div>
+          <div class="pf-over">
+            <span class="pf-tag">3D Render</span>
+            <h3>Commercial Complex</h3>
+            <p>Gwadar, Pakistan</p>
+            <a href="#contact" class="pf-arrow"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="pf-card" data-cat="commercial">
+          <div class="pf-img pf-bg6"></div>
+          <div class="pf-over">
+            <span class="pf-tag">Commercial</span>
+            <h3>Retail Showroom</h3>
+            <p>Karachi, Pakistan</p>
+            <a href="#contact" class="pf-arrow"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="process-section">
+    <div class="wrap">
+      <div class="sec-hdr anim-up">
+        <div class="stag">How We Work</div>
+        <h2 class="sec-title">Our Process</h2>
+        <p class="sec-sub">From your vision to a stunning, completed reality</p>
+      </div>
+      <div class="proc-steps">
+        <div class="proc-step anim-left">
+          <div class="proc-num">01</div>
+          <div class="proc-body">
+            <div class="proc-ico"><i class="fas fa-comments"></i></div>
+            <h3>Discovery & Brief</h3>
+            <p>We begin with a thorough consultation to understand your vision, requirements, budget, and timeline. Every exceptional design starts with exceptional listening.</p>
+          </div>
+        </div>
+        <div class="proc-conn"></div>
+        <div class="proc-step anim-right">
+          <div class="proc-num">02</div>
+          <div class="proc-body">
+            <div class="proc-ico"><i class="fas fa-palette"></i></div>
+            <h3>Concept & Mood Board</h3>
+            <p>Our designers craft detailed mood boards and concept presentations that capture the feel, palette, and direction of your space — before any technical work begins.</p>
+          </div>
+        </div>
+        <div class="proc-conn"></div>
+        <div class="proc-step anim-left">
+          <div class="proc-num">03</div>
+          <div class="proc-body">
+            <div class="proc-ico"><i class="fas fa-drafting-compass"></i></div>
+            <h3>Design & Development</h3>
+            <p>Full AutoCAD drawings, SketchUp models, and photo-realistic 3D renders are developed so you see exactly what your completed space will look like.</p>
+          </div>
+        </div>
+        <div class="proc-conn"></div>
+        <div class="proc-step anim-right">
+          <div class="proc-num">04</div>
+          <div class="proc-body">
+            <div class="proc-ico"><i class="fas fa-trophy"></i></div>
+            <h3>Delivery & Handover</h3>
+            <p>We deliver all files and drawings construction-ready, and remain available for on-site supervision, revisions, and project management throughout the build.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COVERAGE -->
+  <section id="coverage" class="coverage-section">
+    <div class="wrap">
+      <div class="sec-hdr anim-up">
+        <div class="stag">Where We Work</div>
+        <h2 class="sec-title">Our Coverage</h2>
+        <p class="sec-sub">Based in Karachi — serving clients across Pakistan</p>
+      </div>
+      <div class="cov-grid">
+        <div class="cov-card anim-up" style="--d:0s">
+          <div class="cov-ico"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Karachi</h3>
+          <p>Our home base. We've delivered projects across Karachi's commercial and residential landscape — from DHA to Clifton, Gulshan to PECHS and beyond.</p>
+          <div class="cov-pill">Primary Base</div>
+        </div>
+        <div class="cov-card anim-up" style="--d:0.15s">
+          <div class="cov-ico"><i class="fas fa-map-marker-alt"></i></div>
+          <h3>Gwadar</h3>
+          <p>Pakistan's rising port city. We're part of Gwadar's exciting growth story — delivering architecture and interior projects as the city transforms rapidly.</p>
+          <div class="cov-pill">Active Operations</div>
+        </div>
+        <div class="cov-card anim-up" style="--d:0.3s">
+          <div class="cov-ico"><i class="fas fa-globe"></i></div>
+          <h3>All Pakistan</h3>
+          <p>We travel wherever exceptional design is needed. Our team works on projects nationwide — simply reach out and we'll bring our expertise to you.</p>
+          <div class="cov-pill">Nationwide</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact-section">
+    <div class="wrap">
+      <div class="sec-hdr anim-up">
+        <div class="stag">Get In Touch</div>
+        <h2 class="sec-title">Let's Create Something<br><em>Beautiful</em></h2>
+        <p class="sec-sub">Tell us about your project — we'll respond within 24 hours</p>
+      </div>
+      <div class="contact-layout">
+        <form class="contact-form anim-left" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cfName">Your Name</label>
+              <input type="text" id="cfName" name="name" placeholder="Ahmed Khan" required>
+            </div>
+            <div class="form-field">
+              <label for="cfPhone">Phone / WhatsApp</label>
+              <input type="tel" id="cfPhone" name="phone" placeholder="+92 300 0000000" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="cfEmail">Email <span class="opt">(optional)</span></label>
+            <input type="email" id="cfEmail" name="email" placeholder="ahmed@example.com">
+          </div>
+          <div class="form-field">
+            <label for="cfService">Service Required</label>
+            <select id="cfService" name="service" required>
+              <option value="" disabled selected>Select a service...</option>
+              <option>Interior Design</option>
+              <option>Architecture</option>
+              <option>Real Estate Consultation</option>
+              <option>Mood Board</option>
+              <option>3D Renders / Visualization</option>
+              <option>CAD & SketchUp Models</option>
+              <option>Multiple Services</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cfMsg">Project Details</label>
+            <textarea id="cfMsg" name="message" rows="5" placeholder="Describe your project — location, type, timeline, and any specific requirements..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-full">
+            Send Message &nbsp;<i class="fas fa-paper-plane"></i>
+          </button>
+          <div class="form-ok" id="formOk">
+            <i class="fas fa-check-circle"></i>
+            Message received! Opening WhatsApp so we can connect right away...
+          </div>
+        </form>
+
+        <div class="contact-aside anim-right">
+          <div class="ca-card">
+            <div class="ca-ico"><i class="fab fa-whatsapp"></i></div>
+            <h3>Prefer WhatsApp?</h3>
+            <p>Message us directly for the fastest response. Available Monday–Saturday, 9 am–7 pm.</p>
+            <a href="https://wa.me/923000000000" class="btn-wa" target="_blank">
+              <i class="fab fa-whatsapp"></i> Start WhatsApp Chat
+            </a>
+          </div>
+          <div class="ca-card">
+            <div class="ca-ico"><i class="fas fa-door-open"></i></div>
+            <h3>Visit Our Office</h3>
+            <p>You're always welcome to come in and discuss your vision face to face over a cup of tea.</p>
+            <div class="ca-row"><i class="fas fa-map-marker-alt"></i> Karachi, Pakistan</div>
+            <div class="ca-row"><i class="fas fa-clock"></i> Mon–Sat &nbsp;·&nbsp; 9 am – 7 pm</div>
+          </div>
+          <div class="ca-card">
+            <div class="ca-ico"><i class="fas fa-share-alt"></i></div>
+            <h3>Follow Our Work</h3>
+            <p>See our latest projects and behind-the-scenes process on social media.</p>
+            <div class="soc-row">
+              <a href="#" class="soc-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="soc-btn" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+              <a href="#" class="soc-btn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="f-logo"><span class="logo-cg">CG</span> Consultant Group</div>
+        <p>Crafting extraordinary spaces across Pakistan. Architecture, Interior Design & Real Estate — with passion and precision.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li>Interior Design</li>
+          <li>Architecture</li>
+          <li>Real Estate</li>
+          <li>3D Renders</li>
+          <li>CAD & SketchUp</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="https://wa.me/923000000000" target="_blank" class="f-wa">
+          <i class="fab fa-whatsapp"></i> WhatsApp Us
+        </a>
+        <p>Karachi &amp; Gwadar, Pakistan</p>
+        <p>Mon–Sat · 9 am–7 pm</p>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>&copy; 2025 Consultant Group (CG). All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
-  <script>
-    // Render featured products
-    const grid = document.getElementById('featured-grid');
-    const featured = DB.getProducts().filter(p => p.featured).slice(0, 4);
-    grid.innerHTML = featured.map(p => `
-      <a class="product-card" href="product.html?id=${p.id}">
-        <div class="thumb"><img src="${p.image}" alt="${p.name}" loading="lazy"></div>
-        <div class="info">
-          <span class="cat">${p.category}</span>
-          <span class="name">${p.name}</span>
-          <span class="price">${Store.money(p.price)}</span>
-        </div>
-      </a>
-    `).join('');
-  </script>
+  <!-- WhatsApp float -->
+  <a href="https://wa.me/923000000000" class="wa-float" target="_blank" aria-label="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="wa-tip">Chat with us</span>
+  </a>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="js/cg-main.js"></script>
 </body>
 </html>

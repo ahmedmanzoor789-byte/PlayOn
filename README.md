@@ -1,73 +1,55 @@
-# Sparky 🛍️
+# PlayOn ⚡
 
-A modern, Shopify-style **clothing store** built with plain **HTML, CSS & JavaScript** — no frameworks, no build step. It runs entirely in the browser and uses `localStorage` as a lightweight database.
+**Pakistan's amateur sports community** — find matches, join tournaments, recruit players, and climb the national rankings. Built as a website from the original PlayOn mobile-app concept, using plain **HTML, CSS & JavaScript** — no frameworks, no build step. User actions persist in `localStorage`.
+
+Covers five sports: ⚽ Football · 🥅 Futsal · 🎾 Padel · 🏏 Cricket · 🏀 Basketball
 
 ## Features
 
-**Storefront**
-- 🏠 Landing page with hero, category strip, and featured products
-- 🛒 Product catalog with live filtering (category, size, colour) and sorting
-- 👕 Product detail pages with colour / size / quantity selection
-- 🧺 Shopping cart with quantity editing and a free-shipping threshold
-- 💳 Checkout flow with order confirmation (demo — no real payment)
+- 🏠 **Home** — hero, your quick stats (rank / win rate / MVP points), quick actions, live tournaments
+- 🏆 **Tournaments** — browse & filter by sport, register your team, or create & publish your own tournament (name, sport, entry fee, max teams, prize pool)
+- ⚡ **Play (Matchmaking)** — join open games near you, post a game request, and apply to teams recruiting players
+- 👥 **Players** — directory filtered by sport & skill level, with ratings, W/L/MVP stats, verified badges and follow buttons
+- 📊 **Rankings** — overall top-3 podium, per-sport leaderboards with medals, recent match results
+- 👤 **Profile** — player card with stats, Premium analytics unlock (demo), activity counters, match history
 
-**Admin dashboard** (`admin.html`)
-- 📊 Stats: products, orders, revenue, pending orders
-- ✏️ Full product management — add, edit, delete (with image, colours, sizes, stock)
-- 📦 Order management — view orders and update status (Pending → Shipped → Delivered)
-- ♻️ One-click reset to demo data
+Responsive throughout: desktop gets a top navbar; mobile gets the app-style bottom tab bar.
 
 ## Project structure
 
 ```
-Sparky/
-├── index.html        # Home / landing
-├── shop.html         # Catalog with filters + sorting
-├── product.html      # Product detail (reads ?id=)
-├── cart.html         # Shopping cart
-├── checkout.html     # Checkout + order confirmation
-├── admin.html        # Admin dashboard
+├── index.html         # Home
+├── tournaments.html   # Browse / register / create tournaments
+├── play.html          # Matchmaking: games + team recruitment
+├── players.html       # Player directory
+├── rankings.html      # Podium + leaderboards
+├── profile.html       # Player profile + premium
 ├── css/
-│   └── styles.css    # All styling
+│   └── styles.css     # Dark neon theme (Rajdhani font)
 └── js/
-    ├── data.js       # localStorage "database" + seed products
-    ├── main.js       # Shared logic (cart, nav, toasts)
-    ├── shop.js       # Catalog filtering/sorting
-    ├── product.js    # Product detail page
-    ├── cart.js       # Cart page
-    ├── checkout.js   # Checkout + order placement
-    └── admin.js      # Admin dashboard
+    ├── data.js        # Seed data + localStorage user state
+    ├── main.js        # Shared helpers (nav, toasts, badges, pills)
+    ├── home.js
+    ├── tournaments.js
+    ├── play.js
+    ├── players.js
+    ├── rankings.js
+    └── profile.js
 ```
 
 ## Running locally
 
-It's a static site — just open `index.html` in a browser, or serve the folder:
+It's a static site — serve the folder and open it:
 
 ```bash
-# Python
 python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
 ## Deploying (free)
 
-Push to GitHub, then in your repo go to **Settings → Pages**, set the source to
-your branch (root), and your store goes live at
-`https://<username>.github.io/Sparky/`.
-
-## Going further (real store)
-
-This is a front-end demo. To turn it into a production store you would:
-
-1. **Real payments** — integrate [Stripe Checkout](https://stripe.com/docs/payments/checkout)
-   via a small backend endpoint (the demo checkout in `js/checkout.js` is where
-   you'd redirect to Stripe).
-2. **Real database** — replace the `localStorage` calls in `js/data.js` with API
-   calls to a backend (so products/orders are shared across all visitors).
-3. **Admin auth** — protect `admin.html` behind a login.
+Push to GitHub, then in your repo go to **Settings → Pages**, set the source to your branch (root), and the site goes live at `https://<username>.github.io/<repo>/`.
 
 ## Notes
 
-Because data lives in `localStorage`, products/cart/orders are **per-browser** —
-they don't sync between devices or visitors. That's expected for a static demo
-and is the natural upgrade path described above.
+Registrations, joined games, follows, applications, created tournaments/games and the Premium flag are stored **per-browser** in `localStorage` — there are no real accounts or payments. To productionise you'd add a backend (shared database + auth) and a payment provider for entry fees / Premium.

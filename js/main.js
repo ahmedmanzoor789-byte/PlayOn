@@ -1,86 +1,63 @@
-/* ============================================================
-   Sparky Store - Shared site logic
-   ============================================================ */
+// Shared page logic: nav highlighting, toasts, and small render helpers.
 
-const Store = {
-  money(n) { return '$' + Number(n).toFixed(2); },
+function $(sel, root = document) { return root.querySelector(sel); }
+function $$(sel, root = document) { return [...root.querySelectorAll(sel)]; }
 
-  cartCount() {
-    return DB.getCart().reduce((sum, i) => sum + i.qty, 0);
-  },
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
 
-  updateCartBadge() {
-    const el = document.querySelector('.cart-count');
-    if (!el) return;
-    const count = this.cartCount();
-    el.textContent = count;
-    el.style.display = count > 0 ? 'flex' : 'none';
-  },
+function pkr(n) { return "PKR " + Number(n).toLocaleString("en-PK"); }
 
-  addToCart(productId, color, size, qty = 1) {
-    const product = DB.getProduct(productId);
-    if (!product) return;
-    const cart = DB.getCart();
-    const key = `${productId}|${color}|${size}`;
-    const existing = cart.find(i => i.key === key);
-    if (existing) {
-      existing.qty += qty;
-    } else {
-      cart.push({
-        key, productId, name: product.name, price: product.price,
-        image: product.image, color, size, qty
-      });
-    }
-    DB.saveCart(cart);
-    this.updateCartBadge();
-    this.toast('Added to cart');
-  },
+// ---------- Nav ----------
 
-  removeFromCart(key) {
-    DB.saveCart(DB.getCart().filter(i => i.key !== key));
-    this.updateCartBadge();
-  },
-
-  setQty(key, qty) {
-    const cart = DB.getCart();
-    const item = cart.find(i => i.key === key);
-    if (item) { item.qty = Math.max(1, qty); DB.saveCart(cart); }
-    this.updateCartBadge();
-  },
-
-  cartSubtotal() {
-    return DB.getCart().reduce((sum, i) => sum + i.price * i.qty, 0);
-  },
-
-  toast(msg) {
-    let el = document.querySelector('.toast');
-    if (!el) {
-      el = document.createElement('div');
-      el.className = 'toast';
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(this._toastTimer);
-    this._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-  }
-};
-
-// ---- Nav: mobile toggle + active link + badge ----
-document.addEventListener('DOMContentLoaded', () => {
-  Store.updateCartBadge();
-
-  const toggle = document.querySelector('.nav-toggle');
-  const links = document.querySelector('.nav-links');
-  if (toggle && links) {
-    toggle.addEventListener('click', () => links.classList.toggle('open'));
-  }
-
-  const path = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    const href = a.getAttribute('href');
-    if (href === path || (path === 'index.html' && href === 'index.html')) {
-      a.classList.add('active');
-    }
+function markActiveNav() {
+  const page = document.body.dataset.page;
+  $$(".main-nav a, .bottom-nav a").forEach((a) => {
+    a.classList.toggle("active", a.dataset.page === page);
   });
-});
+}
+
+// ---------- Toast ----------
+
+let toastTimer;
+function toast(msg) {
+  let el = $(".toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "toast";
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+// ---------- Small component helpers ----------
+
+function badgeHtml(text, color, small) {
+  return `<span class="badge ${small ? "badge-sm" : ""}" style="background:${color}20;color:${color};border:1px solid ${color}40">${escapeHtml(text)}</span>`;
+}
+
+function avatarHtml(initials, size, color, verified) {
+  const av = `<div class="avatar" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.34)}px;color:${color};background:linear-gradient(135deg,${color}30,${color}10);border:2px solid ${color}50">${escapeHtml(initials)}</div>`;
+  if (!verified) return av;
+  return `<div class="avatar-wrap">${av}<div class="verified-dot">✓</div></div>`;
+}
+
+function sportPillRow(container, options, active, onSelect) {
+  container.innerHTML = options
+    .map((s) => {
+      const label = SPORT_ICON[s] ? `${SPORT_ICON[s]} ${s}` : s;
+      return `<button class="pill ${s === active ? "active" : ""}" data-value="${escapeHtml(s)}">${label}</button>`;
+    })
+    .join("");
+  $$(".pill", container).forEach((btn) => {
+    btn.addEventListener("click", () => onSelect(btn.dataset.value));
+  });
+}
+
+document.addEventListener("DOMContentLoaded", markActiveNav);

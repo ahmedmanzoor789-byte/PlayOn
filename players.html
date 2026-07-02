@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Players — PlayOn</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="players">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html">PLAY ON</a>
+      <nav class="main-nav">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="tournaments.html" data-page="tournaments">Tournaments</a>
+        <a href="play.html" data-page="play">Play</a>
+        <a href="players.html" data-page="players">Players</a>
+        <a href="rankings.html" data-page="rankings">Rankings</a>
+        <a href="profile.html" data-page="profile">Profile</a>
+      </nav>
+      <div class="topbar-right">
+        <button class="bell" aria-label="Notifications">🔔</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Players</h1>
+      <p>Discover athletes near you</p>
+    </div>
+
+    <section class="section" style="padding-top:20px">
+      <div class="pill-row" id="sport-filter"></div>
+      <div class="pill-row" id="skill-filter"></div>
+      <div class="grid grid-2" id="player-list" style="margin-top:8px"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" data-page="home"><span class="icon">🏠</span><span class="label">Home</span></a>
+    <a href="tournaments.html" data-page="tournaments"><span class="icon">🏆</span><span class="label">Events</span></a>
+    <a href="play.html" data-page="play"><span class="icon">⚡</span><span class="label">Play</span></a>
+    <a href="players.html" data-page="players"><span class="icon">👥</span><span class="label">Players</span></a>
+    <a href="rankings.html" data-page="rankings"><span class="icon">📊</span><span class="label">Ranks</span></a>
+    <a href="profile.html" data-page="profile"><span class="icon">👤</span><span class="label">Profile</span></a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="logo">PLAY ON</span>
+      <div>Pakistan's amateur sports community — find games, build teams, climb the ranks.</div>
+      <div style="margin-top:6px">Demo website · no real payments or accounts</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/players.js"></script>
+</body>
+</html>

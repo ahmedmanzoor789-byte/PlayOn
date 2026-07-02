@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tournaments — PlayOn</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="tournaments">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html">PLAY ON</a>
+      <nav class="main-nav">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="tournaments.html" data-page="tournaments">Tournaments</a>
+        <a href="play.html" data-page="play">Play</a>
+        <a href="players.html" data-page="players">Players</a>
+        <a href="rankings.html" data-page="rankings">Rankings</a>
+        <a href="profile.html" data-page="profile">Profile</a>
+      </nav>
+      <div class="topbar-right">
+        <button class="bell" aria-label="Notifications">🔔</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head page-head-row">
+      <div>
+        <h1>Tournaments</h1>
+        <p>Find &amp; join competitions near you</p>
+      </div>
+      <button class="btn btn-sm" id="create-toggle">+ Create</button>
+    </div>
+
+    <!-- Create tournament form (hidden by default) -->
+    <section class="section" id="create-section" hidden style="padding-top:20px">
+      <div class="card" id="create-card">
+        <div class="kicker">Set up your competition</div>
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="ct-name">Tournament Name</label>
+            <input id="ct-name" placeholder="e.g. Karachi Padel Open" />
+          </div>
+          <div class="field">
+            <label for="ct-entry">Entry Fee (PKR)</label>
+            <input id="ct-entry" type="number" min="0" placeholder="e.g. 2000" />
+          </div>
+          <div class="field">
+            <label for="ct-teams">Max Teams</label>
+            <input id="ct-teams" type="number" min="2" placeholder="e.g. 16" />
+          </div>
+          <div class="field">
+            <label for="ct-prize">Prize Pool (PKR)</label>
+            <input id="ct-prize" type="number" min="0" placeholder="e.g. 50000" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Sport</label>
+          <div class="pill-row" id="ct-sport"></div>
+        </div>
+        <button class="btn btn-block" id="ct-publish" disabled>Publish Tournament</button>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="pill-row" id="sport-filter"></div>
+      <div class="grid grid-2" id="tournament-list" style="margin-top:8px"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" data-page="home"><span class="icon">🏠</span><span class="label">Home</span></a>
+    <a href="tournaments.html" data-page="tournaments"><span class="icon">🏆</span><span class="label">Events</span></a>
+    <a href="play.html" data-page="play"><span class="icon">⚡</span><span class="label">Play</span></a>
+    <a href="players.html" data-page="players"><span class="icon">👥</span><span class="label">Players</span></a>
+    <a href="rankings.html" data-page="rankings"><span class="icon">📊</span><span class="label">Ranks</span></a>
+    <a href="profile.html" data-page="profile"><span class="icon">👤</span><span class="label">Profile</span></a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="logo">PLAY ON</span>
+      <div>Pakistan's amateur sports community — find games, build teams, climb the ranks.</div>
+      <div style="margin-top:6px">Demo website · no real payments or accounts</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tournaments.js"></script>
+</body>
+</html>

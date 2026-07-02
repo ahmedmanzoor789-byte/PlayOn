@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matchmaking — PlayOn</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="play">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="index.html">PLAY ON</a>
+      <nav class="main-nav">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="tournaments.html" data-page="tournaments">Tournaments</a>
+        <a href="play.html" data-page="play">Play</a>
+        <a href="players.html" data-page="players">Players</a>
+        <a href="rankings.html" data-page="rankings">Rankings</a>
+        <a href="profile.html" data-page="profile">Profile</a>
+      </nav>
+      <div class="topbar-right">
+        <button class="bell" aria-label="Notifications">🔔</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head page-head-row">
+      <div>
+        <h1>Matchmaking</h1>
+        <p>Find players &amp; games near you</p>
+      </div>
+      <button class="btn btn-sm" id="post-toggle">+ Create Game</button>
+    </div>
+
+    <!-- Post a game (hidden by default) -->
+    <section class="section" id="post-section" hidden style="padding-top:20px">
+      <div class="card" style="border-color:rgba(0,229,160,0.35)">
+        <div class="kicker" style="color:var(--accent)">Post a game request</div>
+        <div class="grid grid-2">
+          <div class="field">
+            <label>Sport</label>
+            <select id="pg-sport"></select>
+          </div>
+          <div class="field">
+            <label>Skill Level</label>
+            <select id="pg-skill"></select>
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <input id="pg-location" placeholder="e.g. DHA Sports Complex" />
+          </div>
+          <div class="field">
+            <label>Time</label>
+            <input id="pg-time" placeholder="e.g. Today, 7:00 PM" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Players Needed</label>
+          <input id="pg-need" type="number" min="1" max="21" placeholder="e.g. 2" />
+        </div>
+        <button class="btn btn-block" id="pg-post">Post Game Request</button>
+      </div>
+    </section>
+
+    <!-- Open games -->
+    <section class="section" style="padding-top:20px">
+      <div class="kicker">Open Games</div>
+      <div class="pill-row" id="sport-filter"></div>
+      <div class="grid grid-2" id="game-list" style="margin-top:8px"></div>
+    </section>
+
+    <!-- Team recruitment -->
+    <section class="section" style="padding-top:0">
+      <div class="kicker">Teams Recruiting</div>
+      <div class="grid grid-2" id="recruit-list"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" data-page="home"><span class="icon">🏠</span><span class="label">Home</span></a>
+    <a href="tournaments.html" data-page="tournaments"><span class="icon">🏆</span><span class="label">Events</span></a>
+    <a href="play.html" data-page="play"><span class="icon">⚡</span><span class="label">Play</span></a>
+    <a href="players.html" data-page="players"><span class="icon">👥</span><span class="label">Players</span></a>
+    <a href="rankings.html" data-page="rankings"><span class="icon">📊</span><span class="label">Ranks</span></a>
+    <a href="profile.html" data-page="profile"><span class="icon">👤</span><span class="label">Profile</span></a>
+  </nav>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="logo">PLAY ON</span>
+      <div>Pakistan's amateur sports community — find games, build teams, climb the ranks.</div>
+      <div style="margin-top:6px">Demo website · no real payments or accounts</div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/play.js"></script>
+</body>
+</html>
